@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bauni Bauna Milap — Love Beyond Height | Led by CEO Nimisha</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#D82E52',
+              dark: '#B81D3F',
+              light: '#FDE8EC',
+              soft: '#FFF8F6'
+            },
+            gold: {
+              DEFAULT: '#C9A227',
+              light: '#F7EFCF'
+            },
+            verified: '#00A896',
+            ink: '#2D2A32'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 10px 30px -10px rgba(45, 42, 50, 0.10)',
+            float: '0 20px 45px -12px rgba(184, 29, 63, 0.22)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #2D2A32;
+      background-color: #FFF8F6;
+    }
+
+    /* Subtle Mandala / Floral Pattern Overlay */
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(201, 162, 39, 0.16) 0%, transparent 38%),
+        radial-gradient(circle at 85% 75%, rgba(255, 255, 255, 0.10) 0%, transparent 40%),
+        linear-gradient(135deg, #8F1532 0%, #B81D3F 42%, #D82E52 100%);
+    }
+
+    /* Custom Scrollbar for Modals */
+    .modal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: #E2CFD3;
+      border-radius: 9999px;
+    }
+
+    /* Smooth Toast Animation */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.28s ease-out forwards;
+    }
+
+    /* Tab Active Underline */
+    .filter-tab-active {
+      background-color: #D82E52;
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px -6px rgba(216, 46, 82, 0.45);
+    }
+
+    /* Golden Ring Shimmer */
+    .gold-ring {
+      background: conic-gradient(from 0deg, #C9A227, #F5E199, #B88B14, #F5E199, #C9A227);
+    }
+  </style>
+</head>
+
+<body class="antialiased overflow-x-hidden selection:bg-brand/20 selection:text-brand-dark">
+
+  <!-- ===================== STICKY NAVIGATION BAR ===================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-rose-100/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <!-- Interlocking Hearts / Rings Motif -->
+            <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="12.5" cy="17.5" r="6.5" stroke="#F7EFCF" stroke-width="2.2"/>
+              <circle cx="19.5" cy="17.5" r="6.5" stroke="white" stroke-width="2.2"/>
+              <path d="M16 9.5C16 9.5 13 6.8 13 5C13 3.9 13.9 3 15 3C15.5 3 15.8 3.2 16 3.5C16.2 3.2 16.5 3 17 3C18.1 3 19 3.9 19 5C19 6.8 16 9.5 16 9.5Z" fill="#F7EFCF"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-serif font-bold text-lg sm:text-xl text-ink tracking-tight">Bauni Bauna <span class="text-brand">Milap</span></span>
+            <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">Love Beyond Height</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ink/80">
+          <a href="#matches" class="hover:text-brand transition-colors">Matches</a>
+          <a href="#how-it-works" class="hover:text-brand transition-colors">How It Works</a>
+          <a href="#ceo-message" class="hover:text-brand transition-colors">CEO Message</a>
+          <a href="#success-stories" class="hover:text-brand transition-colors">Success Stories</a>
+          <a href="#plans" class="hover:text-brand transition-colors">Plans</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Shortlist Button -->
+          <button id="openShortlistBtn" type="button"
+            class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-rose-200 bg-rose-50/70 text-brand-dark text-sm font-semibold hover:bg-rose-100 transition-colors"
+            aria-label="Open Shortlist and Sent Interests">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="hidden sm:inline">Shortlist</span>
+            <span id="shortlistCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-brand text-white text-xs font-bold">0</span>
+          </button>
+
+          <!-- Auth Buttons (Dynamic when logged in) -->
+          <div id="authHeaderButtons" class="hidden sm:flex items-center gap-2">
+            <button id="openLoginBtn" type="button" class="px-4 py-2 rounded-full text-sm font-semibold text-ink hover:text-brand hover:bg-rose-50 transition-colors">
+              Login
+            </button>
+            <button id="openRegisterBtn" type="button" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-brand to-brand-dark text-white text-sm font-semibold shadow-md hover:shadow-lg hover:brightness-105 transition-all">
+              Register Free
+            </button>
+          </div>
+
+          <!-- Logged-In User Chip (hidden by default) -->
+          <div id="loggedInUserChip" class="hidden items-center gap-2">
+            <div class="hidden sm:flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-sm">
+              <span id="userChipAvatar" class="w-7 h-7 rounded-full bg-verified text-white font-bold text-xs flex items-center justify-center">U</span>
+              <span id="userChipName" class="font-semibold text-ink max-w-[110px] truncate">Member</span>
+            </div>
+            <button id="logoutBtn" type="button" class="hidden sm:inline-flex px-3 py-2 rounded-full text-xs font-semibold text-rose-700 hover:bg-rose-50 transition-colors">
+              Logout
+            </button>
+          </div>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 rounded-lg text-ink hover:bg-rose-50 transition-colors" aria-label="Toggle navigation menu" aria-expanded="false">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-rose-100">
+        <div class="flex flex-col space-y-1 text-sm font-medium text-ink">
+          <a href="#matches" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-rose-50 hover:text-brand">Matches</a>
+          <a href="#how-it-works" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-rose-50 hover:text-brand">How It Works</a>
+          <a href="#ceo-message" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-rose-50 hover:text-brand">CEO Message</a>
+          <a href="#success-stories" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-rose-50 hover:text-brand">Success Stories</a>
+          <a href="#plans" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-rose-50 hover:text-brand">Plans</a>
+          <div id="mobileAuthActions" class="pt-2 flex gap-2 px-3">
+            <button id="mobileLoginBtn" type="button" class="flex-1 py-2.5 rounded-full border border-rose-200 text-brand font-semibold">Login</button>
+            <button id="mobileRegisterBtn" type="button" class="flex-1 py-2.5 rounded-full bg-brand text-white font-semibold">Register Free</button>
+          </div>
+          <div id="mobileUserActions" class="hidden pt-2 px-3 items-center justify-between">
+            <span id="mobileUserName" class="text-sm font-semibold text-verified"></span>
+            <button id="mobileLogoutBtn" type="button" class="px-4 py-1.5 rounded-full bg-rose-50 text-brand text-xs font-semibold">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================== HERO SECTION & MATCH FINDER ===================== -->
+    <section class="relative hero-pattern text-white pt-12 pb-28 sm:pt-16 sm:pb-32 overflow-hidden">
+      <!-- Delicate Decorative Mandala SVG -->
+      <svg class="absolute -right-24 -top-24 w-96 h-96 text-white/10 pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6"/>
+        <circle cx="100" cy="100" r="68" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="100" cy="100" r="46" stroke="currentColor" stroke-width="1"/>
+        <path d="M100 12 L112 46 L146 34 L126 66 L160 78 L128 100 L160 122 L126 134 L146 166 L112 154 L100 188 L88 154 L54 166 L74 134 L40 122 L72 100 L40 78 L74 66 L54 34 L88 46 Z" stroke="currentColor" stroke-width="0.9"/>
+      </svg>
+      <svg class="absolute -left-20 bottom-4 w-72 h-72 text-gold/15 pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="100" cy="100" r="82" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="100" cy="100" r="58" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"/>
+        <circle cx="100" cy="100" r="34" stroke="currentColor" stroke-width="1.2"/>
+      </svg>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs sm:text-sm font-medium text-gold-light mb-5">
+          <span>Rishtey Dil Se, Kadd Se Nahi</span>
+          <span class="w-1 h-1 rounded-full bg-gold-light"></span>
+          <span>Est. by CEO Nimisha</span>
+        </p>
+
+        <h1 class="font-serif font-bold text-3xl sm:text-5xl lg:text-6xl leading-tight max-w-4xl mx-auto tracking-tight">
+          Find Someone Who Matches <span class="italic text-gold-light">Your Heart</span>
+        </h1>
+
+        <p class="mt-4 sm:mt-5 text-base sm:text-lg text-rose-50/90 max-w-2xl mx-auto leading-relaxed">
+          India's trusted, dignified matrimonial community celebrating love beyond height. Connect with verified short-statured individuals seeking meaningful, lifelong companionship.
+        </p>
+
+        <!-- Trust Pills -->
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-medium">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 backdrop-blur-sm">
+            <svg class="w-4 h-4 text-emerald-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            Verified Profiles
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 backdrop-blur-sm">
+            <svg class="w-4 h-4 text-gold-light" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+            Safe &amp; Private
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 backdrop-blur-sm">
+            <svg class="w-4 h-4 text-rose-200" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            Founded by CEO Nimisha
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FLOATING SHAADI-STYLE MATCH FINDER ===================== -->
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20">
+      <form id="heroSearchForm" class="bg-white rounded-2xl shadow-float border border-rose-100 p-4 sm:p-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 items-end">
+          <!-- Looking For -->
+          <div>
+            <label for="finderGender" class="block text-xs font-semibold text-ink/70 mb-1.5">I'm looking for</label>
+            <select id="finderGender" class="w-full rounded-xl border border-gray-200 bg-rose-50/30 px-3 py-2.5 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+              <option value="Any">Any (Bride / Groom)</option>
+              <option value="Bride">Bride</option>
+              <option value="Groom">Groom</option>
+            </select>
+          </div>
+
+          <!-- Age Range -->
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="finderAgeMin" class="block text-xs font-semibold text-ink/70 mb-1.5">Age From</label>
+              <select id="finderAgeMin" class="w-full rounded-xl border border-gray-200 bg-rose-50/30 px-2.5 py-2.5 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"></select>
+            </div>
+            <div>
+              <label for="finderAgeMax" class="block text-xs font-semibold text-ink/70 mb-1.5">Age To</label>
+              <select id="finderAgeMax" class="w-full rounded-xl border border-gray-200 bg-rose-50/30 px-2.5 py-2.5 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"></select>
+            </div>
+          </div>
+
+          <!-- Height Range -->
+          <div>
+            <label for="finderHeight" class="block text-xs font-semibold text-ink/70 mb-1.5">Height Range</label>
+            <select id="finderHeight" class="w-full rounded-xl border border-gray-200 bg-rose-50/30 px-3 py-2.5 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+              <option value="Any">Any Height</option>
+              <option value="3.0-3.5">3'0" – 3'6"</option>
+              <option value="3.58-4.0">3'7" – 4'0"</option>
+              <option value="4.08-4.5">4'1" – 4'6"</option>
+              <option value="4.58-5.0">4'7" – 5'0"</option>
+            </select>
+          </div>
+
+          <!-- Mother Tongue -->
+          <div>
+            <label for="finderTongue" class="block text-xs font-semibold text-ink/70 mb-1.5">Mother Tongue</label>
+            <select id="finderTongue" class="w-full rounded-xl border border-gray-200 bg-rose-50/30 px-3 py-2.5 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+              <option value="Any">Any Community</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Marathi">Marathi</option>
+              <option value="Kannada">Kannada</option>
+              <option value="Tamil">Tamil</option>
+              <option value="Telugu">Telugu</option>
+              <option value="Gujarati">Gujarati</option>
+              <option value="Punjabi">Punjabi</option>
+              <option value="Bengali">Bengali</option>
+            </select>
+          </div>
+
+          <!-- City -->
+          <div>
+            <label for="finderCity" class="block text-xs font-semibold text-ink/70 mb-1.5">City</label>
+            <select id="finderCity" class="w-full rounded-xl border border-gray-200 bg-rose-50/30 px-3 py-2.5 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+              <option value="Any">Any City</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Pune">Pune</option>
+              <option value="Jaipur">Jaipur</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Ahmedabad">Ahmedabad</option>
+              <option value="Chennai">Chennai</option>
+            </select>
+          </div>
+
+          <!-- CTA -->
+          <div>
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand to-brand-dark text-white font-semibold py-2.5 px-5 shadow-md hover:shadow-lg hover:brightness-105 transition-all">
+              <span>Let's Begin</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- ===================== 3-STEP SECTION (HOW IT WORKS) ===================== -->
+    <section id="how-it-works" class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-brand">Simple &amp; Respectful</span>
+          <h2 class="mt-2 font-serif font-bold text-3xl sm:text-4xl text-ink">Find Your Special Someone</h2>
+          <p class="mt-3 text-ink/70">A thoughtful three-step journey designed for genuine connections and complete family comfort.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Step 1 -->
+          <div class="bg-white rounded-2xl p-7 border border-rose-100 shadow-card text-center hover:-translate-y-1 transition-transform">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-brand-light text-brand flex items-center justify-center mb-5 relative">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+              <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-gold text-white text-xs font-bold flex items-center justify-center">1</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-ink">Sign Up</h3>
+            <p class="mt-2.5 text-sm text-ink/70 leading-relaxed">Create your free verified profile with your education, values, family background, and partner expectations.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-white rounded-2xl p-7 border border-rose-100 shadow-card text-center hover:-translate-y-1 transition-transform">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-teal-50 text-verified flex items-center justify-center mb-5 relative">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-gold text-white text-xs font-bold flex items-center justify-center">2</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-ink">Connect</h3>
+            <p class="mt-2.5 text-sm text-ink/70 leading-relaxed">Filter curated matches by height range, city, mother tongue, profession, and shared life values.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-white rounded-2xl p-7 border border-rose-100 shadow-card text-center hover:-translate-y-1 transition-transform">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-50 text-gold flex items-center justify-center mb-5 relative">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+              <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-gold text-white text-xs font-bold flex items-center justify-center">3</span>
+            </div>
+            <h3 class="font-serif font-bold text-xl text-ink">Interact</h3>
+            <p class="mt-2.5 text-sm text-ink/70 leading-relaxed">Shortlist profiles, express interest respectfully, and begin warm conversations at your own pace.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURED & FILTERED MATCHES ===================== -->
+    <section id="matches" class="py-16 sm:py-20 bg-white border-y border-rose-100/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-brand">Curated Community</span>
+            <h2 class="mt-1.5 font-serif font-bold text-3xl sm:text-4xl text-ink">Featured Verified Matches</h2>
+            <p id="resultsSummary" class="mt-2 text-sm text-ink/65">Showing all verified profiles</p>
+          </div>
+
+          <!-- Gender Tabs -->
+          <div class="inline-flex p-1 rounded-full bg-rose-50 border border-rose-100 self-start">
+            <button type="button" data-gender-tab="Any" class="gender-tab filter-tab-active px-4 sm:px-5 py-2 rounded-full text-sm font-semibold transition-all">All Matches</button>
+            <button type="button" data-gender-tab="Bride" class="gender-tab px-4 sm:px-5 py-2 rounded-full text-sm font-semibold text-ink/75 hover:text-brand transition-all">Brides</button>
+            <button type="button" data-gender-tab="Groom" class="gender-tab px-4 sm:px-5 py-2 rounded-full text-sm font-semibold text-ink/75 hover:text-brand transition-all">Grooms</button>
+          </div>
+        </div>
+
+        <!-- Secondary Search & Sort Bar -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-8 bg-brand-soft/80 p-3.5 rounded-2xl border border-rose-100">
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-4 h-4 text-ink/40 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="keywordSearch" type="text" placeholder="Search by name, city, profession, or language..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-rose-100 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand" />
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <label for="sortProfiles" class="text-xs font-semibold text-ink/60 whitespace-nowrap">Sort by:</label>
+            <select id="sortProfiles" class="rounded-xl bg-white border border-rose-100 px-3 py-2.5 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-brand/25">
+              <option value="featured">Featured First</option>
+              <option value="age-asc">Age: Youngest First</option>
+              <option value="age-desc">Age: Oldest First</option>
+              <option value="height-asc">Height: Low to High</option>
+              <option value="height-desc">Height: High to Low</option>
+            </select>
+            <button id="clearFiltersBtn" type="button" class="px-3.5 py-2.5 rounded-xl border border-rose-200 bg-white text-xs font-semibold text-brand hover:bg-rose-50 transition-colors whitespace-nowrap">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Profiles Grid -->
+        <div id="profilesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Empty State -->
+        <div id="emptyProfilesState" class="hidden text-center py-16 px-4 bg-brand-soft rounded-2xl border border-dashed border-rose-200">
+          <div class="w-16 h-16 mx-auto rounded-full bg-rose-100 text-brand flex items-center justify-center mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <h3 class="font-serif font-bold text-2xl text-ink">No matching profiles found</h3>
+          <p class="mt-2 text-sm text-ink/65 max-w-md mx-auto">Try broadening your height range, city, or age filters to discover more wonderful members.</p>
+          <button id="emptyResetBtn" type="button" class="mt-6 px-6 py-2.5 rounded-full bg-brand text-white text-sm font-semibold shadow hover:bg-brand-dark transition-colors">
+            Reset All Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CEO MESSAGE: NIMISHA ===================== -->
+    <section id="ceo-message" class="py-16 sm:py-24 bg-gradient-to-b from-brand-soft via-white to-brand-soft">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl border border-rose-100 shadow-float overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+            <!-- Left: Refined Executive Monogram Card -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-[#7A122B] via-[#A31939] to-[#C8284B] text-white p-8 sm:p-12 flex flex-col items-center justify-center text-center relative overflow-hidden">
+              <svg class="absolute inset-0 w-full h-full opacity-10 pointer-events-none" viewBox="0 0 300 300" fill="none">
+                <circle cx="150" cy="150" r="120" stroke="white" stroke-width="1" stroke-dasharray="5 7"/>
+                <circle cx="150" cy="150" r="85" stroke="#F7EFCF" stroke-width="1.2"/>
+              </svg>
+
+              <div class="relative mb-6">
+                <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1.5 gold-ring shadow-2xl">
+                  <div class="w-full h-full rounded-full bg-gradient-to-br from-[#FFF8F6] to-[#F3E1E5] flex items-center justify-center">
+                    <span class="font-serif font-bold text-5xl sm:text-6xl text-brand-dark tracking-tight">N</span>
+                  </div>
+                </div>
+                <span class="absolute bottom-1 right-1 inline-flex items-center justify-center w-9 h-9 rounded-full bg-verified border-2 border-white shadow-md" title="Verified Founder & CEO">
+                  <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                </span>
+              </div>
+
+              <h3 class="font-serif font-bold text-3xl text-white">Nimisha</h3>
+              <p class="mt-1 text-gold-light text-sm font-semibold tracking-wide uppercase">Founder &amp; Chief Executive Officer</p>
+              <span class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-medium">
+                Bauni Bauna Milap Leadership
+              </span>
+            </div>
+
+            <!-- Right: Warm Inspiring Message -->
+            <div class="lg:col-span-7 p-8 sm:p-12 lg:p-14">
+              <span class="text-xs font-bold uppercase tracking-[0.18em] text-gold">Message from Our CEO</span>
+              <h2 class="mt-2 font-serif font-bold text-3xl sm:text-4xl text-ink leading-snug">
+                “True companionship is measured by kindness, respect, and the warmth of two hearts.”
+              </h2>
+
+              <div class="mt-5 space-y-4 text-sm sm:text-base text-ink/75 leading-relaxed">
+                <p>
+                  When I founded <strong class="text-ink">Bauni Bauna Milap</strong>, my vision was deeply personal and simple: to create India's most dignified, stigma-free matrimonial sanctuary where short-statured individuals are celebrated for who they truly are — their ambitions, humor, values, and capacity to love.
+                </p>
+                <p>
+                  For too long, mainstream matchmaking focused on inches on a measuring tape rather than compatibility of souls. Every profile on our platform is treated with privacy, respect, and genuine care — because everyone deserves a partner who sees their greatness without compromise.
+                </p>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-rose-100 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p class="font-serif italic text-2xl text-brand-dark">Nimisha</p>
+                  <p class="text-xs font-medium text-ink/60">Founder &amp; CEO, Bauni Bauna Milap</p>
+                </div>
+                <button id="ceoJoinBtn" type="button" class="px-6 py-2.5 rounded-full bg-brand text-white text-sm font-semibold shadow-md hover:bg-brand-dark transition-colors">
+                  Join Our Community
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Platform Impact Stats Row -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-rose-100 bg-rose-50/50 border-t border-rose-100">
+            <div class="p-6 text-center">
+              <p class="font-serif font-bold text-3xl text-brand-dark">15,000+</p>
+              <p class="mt-1 text-xs sm:text-sm font-medium text-ink/70">Verified Profiles</p>
+            </div>
+            <div class="p-6 text-center">
+              <p class="font-serif font-bold text-3xl text-brand-dark">2,400+</p>
+              <p class="mt-1 text-xs sm:text-sm font-medium text-ink/70">Happy Marriages</p>
+            </div>
+            <div class="p-6 text-center">
+              <p class="font-serif font-bold text-3xl text-brand-dark">50+</p>
+              <p class="mt-1 text-xs sm:text-sm font-medium text-ink/70">Indian Cities</p>
+            </div>
+            <div class="p-6 text-center">
+              <p class="font-serif font-bold text-3xl text-verified">100%</p>
+              <p class="mt-1 text-xs sm:text-sm font-medium text-ink/70">Privacy Protected</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SUCCESS STORIES ===================== -->
+    <section id="success-stories" class="py-16 sm:py-20 bg-white border-t border-rose-100/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-brand">Real Love Stories</span>
+          <h2 class="mt-2 font-serif font-bold text-3xl sm:text-4xl text-ink">Millions of Smiles, Countless Promises</h2>
+          <p class="mt-3 text-ink/70">Heartwarming journeys of couples who found lifelong companionship through Bauni Bauna Milap.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Story 1 -->
+          <article class="bg-brand-soft rounded-2xl p-6 border border-rose-100 flex flex-col justify-between hover:shadow-card transition-shadow">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="flex -space-x-2">
+                  <span class="w-11 h-11 rounded-full bg-gradient-to-br from-rose-500 to-brand-dark text-white font-serif font-bold flex items-center justify-center border-2 border-white">K</span>
+                  <span class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-500 to-gold text-white font-serif font-bold flex items-center justify-center border-2 border-white">R</span>
+                </div>
+                <div>
+                  <h3 class="font-serif font-bold text-lg text-ink leading-tight">Kavya &amp; Rohan</h3>
+                  <p class="text-xs text-ink/60">Married Nov 2025 • Bengaluru</p>
+                </div>
+              </div>
+              <p class="text-sm text-ink/75 italic leading-relaxed">
+                “From our very first message, it felt effortless. Thank you, Nimisha ji, for building a platform where dignity comes before everything else.”
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-rose-200/60 text-xs font-semibold text-verified">Verified Couple Story</div>
+          </article>
+
+          <!-- Story 2 -->
+          <article class="bg-brand-soft rounded-2xl p-6 border border-rose-100 flex flex-col justify-between hover:shadow-card transition-shadow">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="flex -space-x-2">
+                  <span class="w-11 h-11 rounded-full bg-gradient-to-br from-teal-500 to-emerald-700 text-white font-serif font-bold flex items-center justify-center border-2 border-white">M</span>
+                  <span class="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-500 to-purple-700 text-white font-serif font-bold flex items-center justify-center border-2 border-white">A</span>
+                </div>
+                <div>
+                  <h3 class="font-serif font-bold text-lg text-ink leading-tight">Meera &amp; Arjun</h3>
+                  <p class="text-xs text-ink/60">Married Feb 2026 • Pune</p>
+                </div>
+              </div>
+              <p class="text-sm text-ink/75 italic leading-relaxed">
+                “Both our families loved how safe and respectful Bauni Bauna Milap felt. We found our best friend and life partner right here.”
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-rose-200/60 text-xs font-semibold text-verified">Verified Couple Story</div>
+          </article>
+
+          <!-- Story 3 -->
+          <article class="bg-brand-soft rounded-2xl p-6 border border-rose-100 flex flex-col justify-between hover:shadow-card transition-shadow">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="flex -space-x-2">
+                  <span class="w-11 h-11 rounded-full bg-gradient-to-br from-pink-500 to-rose-700 text-white font-serif font-bold flex items-center justify-center border-2 border-white">S</span>
+                  <span class="w-11 h-11 rounded-full bg-gradient-to-br from-sky-500 to-blue-700 text-white font-serif font-bold flex items-center justify-center border-2 border-white">V</span>
+                </div>
+                <div>
+                  <h3 class="font-serif font-bold text-lg text-ink leading-tight">Sneha &amp; Vivek</h3>
+                  <p class="text-xs text-ink/60">Married Dec 2025 • Jaipur</p>
+                </div>
+              </div>
+              <p class="text-sm text-ink/75 italic leading-relaxed">
+                “CEO Nimisha's vision gave us confidence to start looking again. Within two months of joining, our families met and said yes!”
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-rose-200/60 text-xs font-semibold text-verified">Verified Couple Story</div>
+          </article>
+
+          <!-- Story 4 -->
+          <article class="bg-brand-soft rounded-2xl p-6 border border-rose-100 flex flex-col justify-between hover:shadow-card transition-shadow">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="flex -space-x-2">
+                  <span class="w-11 h-11 rounded-full bg-gradient-to-br from-orange-400 to-red-600 text-white font-serif font-bold flex items-center justify-center border-2 border-white">D</span>
+                  <span class="w-11 h-11 rounded-full bg-gradient-to-br from-emerald-500 to-teal-700 text-white font-serif font-bold flex items-center justify-center border-2 border-white">K</span>
+                </div>
+                <div>
+                  <h3 class="font-serif font-bold text-lg text-ink leading-tight">Divya &amp; Karthik</h3>
+                  <p class="text-xs text-ink/60">Married Jan 2026 • Hyderabad</p>
+                </div>
+              </div>
+              <p class="text-sm text-ink/75 italic leading-relaxed">
+                “A truly modern, warm community. We bond over travel, music, and mutual respect—thank you for bringing our worlds together.”
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-rose-200/60 text-xs font-semibold text-verified">Verified Couple Story</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MEMBERSHIP PLANS ===================== -->
+    <section id="plans" class="py-16 sm:py-20 bg-brand-soft border-t border-rose-100/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-brand">Transparent Membership</span>
+          <h2 class="mt-2 font-serif font-bold text-3xl sm:text-4xl text-ink">Choose Your Plan</h2>
+          <p class="mt-3 text-ink/70">Start free and upgrade anytime for enhanced visibility, direct contact access, and personal matchmaking assistance.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+          <!-- Free Plan -->
+          <div class="bg-white rounded-3xl p-8 border border-rose-100 shadow-card flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif font-bold text-2xl text-ink">Free</h3>
+              <p class="text-sm text-ink/60 mt-1">Begin your journey with dignity</p>
+              <div class="mt-5 flex items-baseline gap-1">
+                <span class="font-serif font-bold text-4xl text-ink">₹0</span>
+                <span class="text-sm text-ink/50">/ forever</span>
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-ink/80">
+                <li class="flex items-center gap-2.5"><span class="text-verified font-bold">✓</span> Create verified matrimonial profile</li>
+                <li class="flex items-center gap-2.5"><span class="text-verified font-bold">✓</span> Browse &amp; filter all profiles</li>
+                <li class="flex items-center gap-2.5"><span class="text-verified font-bold">✓</span> Shortlist &amp; send up to 10 interests</li>
+                <li class="flex items-center gap-2.5 text-ink/40"><span>—</span> View direct contact details</li>
+                <li class="flex items-center gap-2.5 text-ink/40"><span>—</span> Dedicated Matchmaker Advisor</li>
+              </ul>
+            </div>
+            <button type="button" data-plan="Free" data-price="₹0" class="select-plan-btn mt-8 w-full py-3 rounded-full border-2 border-brand text-brand font-semibold text-sm hover:bg-brand hover:text-white transition-colors">
+              Select Free Plan
+            </button>
+          </div>
+
+          <!-- Gold Plan (Most Popular) -->
+          <div class="relative bg-white rounded-3xl p-8 border-2 border-brand shadow-float flex flex-col justify-between transform lg:-translate-y-2">
+            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-gold to-amber-500 text-white text-xs font-bold uppercase tracking-wider shadow">
+              Most Popular
+            </span>
+            <div>
+              <h3 class="font-serif font-bold text-2xl text-brand-dark">Gold</h3>
+              <p class="text-sm text-ink/60 mt-1">Connect directly with verified matches</p>
+              <div class="mt-5 flex items-baseline gap-1">
+                <span class="font-serif font-bold text-4xl text-ink">₹1,999</span>
+                <span class="text-sm text-ink/50">/ 3 months</span>
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-ink/80">
+                <li class="flex items-center gap-2.5"><span class="text-verified font-bold">✓</span> View Contact Details (up to 40 profiles)</li>
+                <li class="flex items-center gap-2.5"><span class="text-verified font-bold">✓</span> Unlimited Messaging &amp; Interests</li>
+                <li class="flex items-center gap-2.5"><span class="text-verified font-bold">✓</span> Profile Highlight Badge for 3x views</li>
+                <li class="flex items-center gap-2.5"><span class="text-verified font-bold">✓</span> Advanced Privacy Controls</li>
+                <li class="flex items-center gap-2.5 text-ink/40"><span>—</span> Personal Matchmaker Advisor</li>
+              </ul>
+            </div>
+            <button type="button" data-plan="Gold" data-price="₹1,999 / 3 months" class="select-plan-btn mt-8 w-full py-3 rounded-full bg-gradient-to-r from-brand to-brand-dark text-white font-semibold text-sm shadow-md hover:brightness-105 transition-all">
+              Select Gold Plan
+            </button>
+          </div>
+
+          <!-- Diamond Plus -->
+          <div class="bg-white rounded-3xl p-8 border border-gold/40 shadow-card flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif font-bold text-2xl text-ink">Diamond Plus</h3>
+              <p class="text-sm text-ink/60 mt-1">Assisted by a dedicated advisor</p>
+              <div class="mt-5 flex items-baseline gap-1">
+                <span class="font-serif font-bold text-4xl text-ink">₹4,999</span>
+                <span class="text-sm text-ink/50">/ 6 months</span>
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-ink/80">
+                <li class="flex items-center gap-2.5"><span class="text-verified font-bold">✓</span> Unlimited Contact Details &amp; Calls</li>
+                <li class="flex items-center gap-2.5"><span class="text-verified font-bold">✓</span> Unlimited Messaging &amp; Priority Support</li>
+                <li class="flex items-center gap-2.5"><span class="text-verified font-bold">✓</span> Top Spotlight Placement across India</li>
+                <li class="flex items-center gap-2.5"><span class="text-verified font-bold">✓</span> Complete Privacy &amp; Photo Shield</li>
+                <li class="flex items-center gap-2.5"><span class="text-gold font-bold">★</span> Dedicated Personal Matchmaker</li>
+              </ul>
+            </div>
+            <button type="button" data-plan="Diamond Plus" data-price="₹4,999 / 6 months" class="select-plan-btn mt-8 w-full py-3 rounded-full bg-ink text-white font-semibold text-sm hover:bg-brand-dark transition-colors">
+              Select Diamond Plus
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== MULTI-COLUMN FOOTER ===================== -->
+  <footer class="bg-[#211C24] text-rose-50/80 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <div>
+          <h4 class="font-serif font-bold text-white text-base mb-4">Need Help?</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#top" class="hover:text-gold-light transition-colors">Member Login</a></li>
+            <li><a href="#matches" class="hover:text-gold-light transition-colors">Partner Search</a></li>
+            <li><a href="#how-it-works" class="hover:text-gold-light transition-colors">How It Works</a></li>
+            <li><a href="#plans" class="hover:text-gold-light transition-colors">Membership Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-serif font-bold text-white text-base mb-4">Company</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#ceo-message" class="hover:text-gold-light transition-colors">About Nimisha / CEO Note</a></li>
+            <li><a href="#success-stories" class="hover:text-gold-light transition-colors">Success Stories</a></li>
+            <li><a href="#top" class="hover:text-gold-light transition-colors">Our Mission &amp; Dignity Pledge</a></li>
+            <li><a href="#plans" class="hover:text-gold-light transition-colors">Assisted Matchmaking</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-serif font-bold text-white text-base mb-4">Privacy &amp; Trust</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#top" class="hover:text-gold-light transition-colors">Terms of Use</a></li>
+            <li><a href="#top" class="hover:text-gold-light transition-colors">Privacy Policy</a></li>
+            <li><a href="#top" class="hover:text-gold-light transition-colors">Be Safe Online</a></li>
+            <li><a href="#top" class="hover:text-gold-light transition-colors">Profile Verification</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-serif font-bold text-white text-base mb-4">More</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#matches" class="hover:text-gold-light transition-colors">Featured Brides &amp; Grooms</a></li>
+            <li><a href="#top" class="hover:text-gold-light transition-colors">Bengaluru &amp; Pan-India</a></li>
+            <li><a href="#top" class="hover:text-gold-light transition-colors">Community Guidelines</a></li>
+            <li><a href="#ceo-message" class="hover:text-gold-light transition-colors">Contact CEO Office</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-rose-50/60 text-center sm:text-left">
+        <p>Bauni Bauna Milap • Led by CEO Nimisha • © 2026 Bauni Bauna Milap. All rights reserved.</p>
+        <p class="text-gold-light/80 font-medium">Love Beyond Height — Rishtey Dil Se, Kadd Se Nahi</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== MODAL: LOGIN / REGISTER ===================== -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto modal-scroll border border-rose-100">
+      <div class="sticky top-0 bg-white px-6 pt-5 pb-4 border-b border-rose-100 flex items-center justify-between z-10">
+        <div>
+          <h3 id="authModalTitle" class="font-serif font-bold text-2xl text-ink">Welcome Back</h3>
+          <p class="text-xs text-ink/60">Safe, dignified matchmaking by CEO Nimisha</p>
+        </div>
+        <button data-close-modal="authModal" type="button" class="p-2 rounded-full hover:bg-rose-50 text-ink/60 hover:text-brand" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="p-6">
+        <!-- Tabs -->
+        <div class="grid grid-cols-2 p-1 rounded-full bg-rose-50 mb-6">
+          <button id="tabSignIn" type="button" class="py-2 rounded-full text-sm font-semibold transition-all bg-white text-brand shadow-sm">Sign In</button>
+          <button id="tabRegister" type="button" class="py-2 rounded-full text-sm font-semibold transition-all text-ink/70">Create Profile</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-ink/70 mb-1">Full Name or Email</label>
+            <input id="loginEmail" required type="text" placeholder="e.g. ananya.sharma@example.com" class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink/70 mb-1">Password</label>
+            <input id="loginPassword" required type="password" placeholder="Enter your password" class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-brand to-brand-dark text-white font-semibold text-sm shadow-md hover:brightness-105 transition-all">
+            Sign In to Bauni Bauna Milap
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="hidden space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-ink/70 mb-1">Full Name *</label>
+              <input id="regName" required type="text" placeholder="e.g. Priya Kulkarni" class="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink/70 mb-1">Profile Type *</label>
+              <select id="regGender" class="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30">
+                <option value="Bride">Bride</option>
+                <option value="Groom">Groom</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-ink/70 mb-1">Age *</label>
+              <input id="regAge" required type="number" min="21" max="55" value="27" class="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink/70 mb-1">Height *</label>
+              <select id="regHeight" class="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30">
+                <option value="3'6&quot;">3'6"</option>
+                <option value="3'9&quot;">3'9"</option>
+                <option value="4'0&quot;">4'0"</option>
+                <option value="4'2&quot;" selected>4'2"</option>
+                <option value="4'5&quot;">4'5"</option>
+                <option value="4'8&quot;">4'8"</option>
+                <option value="4'10&quot;">4'10"</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-ink/70 mb-1">City *</label>
+              <select id="regCity" class="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30">
+                <option>Bengaluru</option><option>Mumbai</option><option>Delhi NCR</option>
+                <option>Pune</option><option>Jaipur</option><option>Hyderabad</option>
+                <option>Ahmedabad</option><option>Chennai</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-ink/70 mb-1">Mother Tongue *</label>
+              <select id="regTongue" class="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30">
+                <option>Hindi</option><option>Marathi</option><option>Kannada</option>
+                <option>Tamil</option><option>Telugu</option><option>Gujarati</option>
+                <option>Punjabi</option><option>Bengali</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-ink/70 mb-1">Profession *</label>
+            <input id="regProfession" required type="text" placeholder="e.g. Software Engineer" class="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30" />
+          </div>
+          <label class="flex items-start gap-2 text-xs text-ink/75 cursor-pointer pt-1">
+            <input id="regListPublic" type="checkbox" checked class="mt-0.5 accent-brand" />
+            <span>Also display my profile in the browsable matches grid so I can preview how it appears.</span>
+          </label>
+          <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-brand to-brand-dark text-white font-semibold text-sm shadow-md hover:brightness-105 transition-all">
+            Create Free Profile
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: DETAILED PROFILE VIEW ===================== -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+    <div id="profileModalContent" class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto modal-scroll border border-rose-100"></div>
+  </div>
+
+  <!-- ===================== MODAL: SHORTLIST & SENT INTERESTS ===================== -->
+  <div id="shortlistModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[88vh] flex flex-col border border-rose-100">
+      <div class="px-6 py-4 border-b border-rose-100 flex items-center justify-between">
+        <h3 class="font-serif font-bold text-2xl text-ink">Your Connections</h3>
+        <button data-close-modal="shortlistModal" type="button" class="p-2 rounded-full hover:bg-rose-50 text-ink/60 hover:text-brand" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="px-6 pt-4">
+        <div class="inline-flex p-1 rounded-full bg-rose-50 border border-rose-100">
+          <button id="drawerTabShortlist" type="button" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-brand shadow-sm">Shortlisted (<span id="tabShortlistCount">0</span>)</button>
+          <button id="drawerTabInterests" type="button" class="px-4 py-1.5 rounded-full text-sm font-semibold text-ink/70">Sent Interests (<span id="tabInterestsCount">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="shortlistModalBody" class="p-6 overflow-y-auto modal-scroll flex-1 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: PLAN SELECTION ===================== -->
+  <div id="planModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md border border-rose-100 overflow-hidden">
+      <div class="bg-gradient-to-r from-brand to-brand-dark text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <p class="text-xs uppercase tracking-wider text-gold-light font-semibold">Membership Request</p>
+          <h3 id="planModalTitle" class="font-serif font-bold text-2xl">Gold Plan</h3>
+        </div>
+        <button data-close-modal="planModal" type="button" class="p-2 rounded-full hover:bg-white/15 text-white" aria-label="Close modal">✕</button>
+      </div>
+      <div class="p-6">
+        <p class="text-sm text-ink/75 leading-relaxed">
+          You have selected the <strong id="planModalName" class="text-ink">Gold</strong> plan (<span id="planModalPrice" class="font-semibold text-brand">₹1,999</span>). Leave your preferred contact number or confirm below and our dignity-first matchmaking team led by CEO Nimisha will assist you.
+        </p>
+        <form id="planConfirmForm" class="mt-5 space-y-3">
+          <input type="tel" required placeholder="Your 10-digit mobile number" pattern="[0-9]{10}" class="w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30" />
+          <button type="submit" class="w-full py-3 rounded-full bg-brand text-white font-semibold text-sm shadow hover:bg-brand-dark transition-colors">
+            Confirm Plan Inquiry
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATION CONTAINER ===================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- ===================== APPLICATION JAVASCRIPT ===================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- 1. INITIAL SAMPLE PROFILES (12 Dignified Indian Profiles) ----------
+      const DEFAULT_PROFILES = [
+        {
+          id: 'bbm-1',
+          name: 'Ananya Sharma',
+          gender: 'Bride',
+          age: 26,
+          height: "4'1\"",
+          heightValue: 4.08,
+          city: 'Bengaluru',
+          tongue: 'Hindi',
+          profession: 'Software Engineer',
+          education: 'B.Tech in Computer Science',
+          familyValues: 'Moderate & Warm',
+          gradient: 'from-rose-500 to-brand-dark',
+          initials: 'AS',
+          bio: 'Warm-hearted tech professional who loves classical music, filter coffee, and weekend road trips. Looking for a kind, supportive partner who values mutual respect and laughter.',
+          family: 'Parents are retired educators settled in Lucknow. Younger brother works as an architect.',
+          preferences: 'Educated, emotionally mature partner aged 26–33 who values family warmth and individuality.'
+        },
+        {
+          id: 'bbm-2',
+          name: 'Rohan Deshmukh',
+          gender: 'Groom',
+          age: 29,
+          height: "4'3\"",
+          heightValue: 4.25,
+          city: 'Pune',
+          tongue: 'Marathi',
+          profession: 'Chartered Accountant',
+          education: 'CA, B.Com (Hons)',
+          familyValues: 'Traditional with Modern Outlook',
+          gradient: 'from-indigo-600 to-blue-800',
+          initials: 'RD',
+          bio: 'Passionate about finance, trekking in the Sahyadris, and cooking Maharashtrian comfort food. I believe great marriages are built on friendship and shared dreams.',
+          family: 'Close-knit joint family in Pune; father runs a stationery business and mother is a homemaker.',
+          preferences: 'Warm, understanding life partner who enjoys simple joys and family togetherness.'
+        },
+        {
+          id: 'bbm-3',
+          name: 'Meenakshi Iyer',
+          gender: 'Bride',
+          age: 28,
+          height: "3'10\"",
+          heightValue: 3.83,
+          city: 'Chennai',
+          tongue: 'Tamil',
+          profession: 'Bank Officer',
+          education: 'MBA in Finance',
+          familyValues: 'Family-Oriented',
+          gradient: 'from-teal-500 to-emerald-700',
+          initials: 'MI',
+          bio: 'Calm, optimistic, and deeply fond of Carnatic music and reading fiction. Working as an Assistant Manager at a nationalized bank.',
+          family: 'Respectable family in Chennai; elder sister is happily married and settled in Singapore.',
+          preferences: 'Honest, respectful gentleman with a steady career and genuine sense of humor.'
+        },
+        {
+          id: 'bbm-4',
+          name: 'Siddharth Verma',
+          gender: 'Groom',
+          age: 31,
+          height: "4'6\"",
+          heightValue: 4.5,
+          city: 'Delhi NCR',
+          tongue: 'Hindi',
+          profession: 'Graphic Designer',
+          education: 'B.Des in Visual Communication',
+          familyValues: 'Liberal & Progressive',
+          gradient: 'from-amber-500 to-orange-700',
+          initials: 'SV',
+          bio: 'Creative storyteller running a boutique branding studio in Noida. Big fan of indie cinema, photography, and adopting stray dogs.',
+          family: 'Progressive nuclear family in Gurugram; both parents are practicing physicians.',
+          preferences: 'Kind, expressive partner who appreciates creativity and open communication.'
+        },
+        {
+          id: 'bbm-5',
+          name: 'Pooja Patel',
+          gender: 'Bride',
+          age: 25,
+          height: "4'0\"",
+          heightValue: 4.0,
+          city: 'Ahmedabad',
+          tongue: 'Gujarati',
+          profession: 'Pharmacist',
+          education: 'M.Pharm',
+          familyValues: 'Traditional & Caring',
+          gradient: 'from-pink-500 to-rose-700',
+          initials: 'PP',
+          bio: 'Cheerful healthcare professional who finds joy in baking, Garba evenings, and spending quality time with grandparents.',
+          family: 'Well-settled Gujarati family in Ahmedabad with strong community roots.',
+          preferences: 'Loving, teetotaler partner from a caring family who values trust and harmony.'
+        },
+        {
+          id: 'bbm-6',
+          name: 'Karthik Reddy',
+          gender: 'Groom',
+          age: 30,
+          height: "4'2\"",
+          heightValue: 4.17,
+          city: 'Hyderabad',
+          tongue: 'Telugu',
+          profession: 'Product Manager',
+          education: 'M.Tech, IIIT Hyderabad',
+          familyValues: 'Moderate',
+          gradient: 'from-sky-600 to-cyan-800',
+          initials: 'KR',
+          bio: 'Curious mind, avid badminton player, and big believer in kindness. Enjoy balancing a fulfilling tech career with peaceful evenings at home.',
+          family: 'Warm family based in Jubilee Hills; parents are retired government officers.',
+          preferences: 'Cheerful, independent partner who values empathy and mutual growth.'
+        },
+        {
+          id: 'bbm-7',
+          name: 'Nandini Rao',
+          gender: 'Bride',
+          age: 27,
+          height: "3'8\"",
+          heightValue: 3.67,
+          city: 'Bengaluru',
+          tongue: 'Kannada',
+          profession: 'High School Teacher',
+          education: 'M.Sc & B.Ed',
+          familyValues: 'Grounded & Warm',
+          gradient: 'from-purple-500 to-fuchsia-700',
+          initials: 'NR',
+          bio: 'Teaching mathematics brings me immense purpose. I love gardening, Kannada literature, and peaceful temple mornings.',
+          family: 'Supportive, loving family in Mysuru & Bengaluru who celebrate every small milestone.',
+          preferences: 'Caring, grounded gentleman who cherishes simplicity and emotional honesty.'
+        },
+        {
+          id: 'bbm-8',
+          name: 'Vikramjit Singh',
+          gender: 'Groom',
+          age: 33,
+          height: "4'8\"",
+          heightValue: 4.67,
+          city: 'Delhi NCR',
+          tongue: 'Punjabi',
+          profession: 'Entrepreneur',
+          education: 'BBA, Delhi University',
+          familyValues: 'Close-Knit & Joyful',
+          gradient: 'from-emerald-600 to-teal-800',
+          initials: 'VS',
+          bio: 'Owner of a thriving specialty tea brand. Warm, hospitable, and always ready with a good cup of chai and an encouraging word.',
+          family: 'Vibrant Punjabi family in West Delhi; loves hosting Sunday family lunches.',
+          preferences: 'Warm-hearted, positive partner ready to build a joyful home together.'
+        },
+        {
+          id: 'bbm-9',
+          name: 'Shreya Banerjee',
+          gender: 'Bride',
+          age: 29,
+          height: "4'4\"",
+          heightValue: 4.33,
+          city: 'Mumbai',
+          tongue: 'Bengali',
+          profession: 'Architect',
+          education: 'B.Arch, Sir J.J. College',
+          familyValues: 'Artistic & Progressive',
+          gradient: 'from-rose-400 to-red-700',
+          initials: 'SB',
+          bio: 'Designing sustainable spaces that feel like home. Admirer of Rabindra Sangeet, monsoon walks by Marine Drive, and thoughtful conversations.',
+          family: 'Cultural Bengali family settled in Mumbai for three decades.',
+          preferences: 'Respectful, well-read companion who values equality and shared curiosity.'
+        },
+        {
+          id: 'bbm-10',
+          name: 'Arjun Rathore',
+          gender: 'Groom',
+          age: 28,
+          height: "3'6\"",
+          heightValue: 3.5,
+          city: 'Jaipur',
+          tongue: 'Hindi',
+          profession: 'Content Strategist',
+          education: 'BA Journalism & Mass Comm',
+          familyValues: 'Warm & Respectful',
+          gradient: 'from-amber-600 to-yellow-800',
+          initials: 'AR',
+          bio: 'Writer at heart with a soft spot for Rajasthani folk art, chess, and evening chai on the terrace. Looking for a lifelong confidante.',
+          family: 'Respectable family in Vaishali Nagar, Jaipur; mother is a college professor.',
+          preferences: 'Kind, genuine soul who values warmth, loyalty, and respectful partnership.'
+        },
+        {
+          id: 'bbm-11',
+          name: 'Neha Joshi',
+          gender: 'Bride',
+          age: 32,
+          height: "4'9\"",
+          heightValue: 4.75,
+          city: 'Pune',
+          tongue: 'Marathi',
+          profession: 'Data Analyst',
+          education: 'MCA, Pune University',
+          familyValues: 'Balanced & Caring',
+          gradient: 'from-violet-500 to-indigo-700',
+          initials: 'NJ',
+          bio: 'Independent, thoughtful, and deeply loyal. Enjoy classical dance, solo museum visits, and discovering cozy book cafés.',
+          family: 'Nuclear family in Kothrud, Pune; parents are supportive and progressive.',
+          preferences: 'Mature, compassionate partner aged 30–38 with a positive outlook on life.'
+        },
+        {
+          id: 'bbm-12',
+          name: 'Harshvardhan Nair',
+          gender: 'Groom',
+          age: 35,
+          height: "4'10\"",
+          heightValue: 4.83,
+          city: 'Mumbai',
+          tongue: 'Hindi',
+          profession: 'HR Director',
+          education: 'PGDM in Human Resources',
+          familyValues: 'Empathetic & Modern',
+          gradient: 'from-slate-600 to-zinc-800',
+          initials: 'HN',
+          bio: 'People leader passionate about inclusive workplaces. I enjoy marathon cheering, home-cooked South Indian breakfasts, and meaningful travel.',
+          family: 'Small, affectionate family settled in Navi Mumbai.',
+          preferences: 'Warm, grounded partner looking for deep companionship and mutual respect.'
+        }
+      ];
+
+      // ---------- 2. STATE & LOCALSTORAGE HELPERS ----------
+      const STORAGE_KEYS = {
+        shortlist: 'bbm_shortlist_v1',
+        interests: 'bbm_interests_v1',
+        user: 'bbm_user_v1',
+        customProfiles: 'bbm_custom_profiles_v1'
+      };
+
+      const loadJSON = (key, fallback) => {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      };
+
+      const saveJSON = (key, val) => {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          /* ignore storage quota errors */
+        }
+      };
+
+      const state = {
+        shortlist: loadJSON(STORAGE_KEYS.shortlist, []),
+        sentInterests: loadJSON(STORAGE_KEYS.interests, []),
+        currentUser: loadJSON(STORAGE_KEYS.user, null),
+        customProfiles: loadJSON(STORAGE_KEYS.customProfiles, []),
+        activeDrawerTab: 'shortlist',
+        filters: {
+          gender: 'Any',
+          ageMin: 21,
+          ageMax: 50,
+          heightRange: 'Any',
+          tongue: 'Any',
+          city: 'Any',
+          keyword: '',
+          sort: 'featured'
+        }
+      };
+
+      const getAllProfiles = () => [...state.customProfiles, ...DEFAULT_PROFILES];
+
+      // ---------- 3. DOM REFERENCES ----------
+      const profilesGrid = document.getElementById('profilesGrid');
+      const emptyProfilesState = document.getElementById('emptyProfilesState');
+      const resultsSummary = document.getElementById('resultsSummary');
+      const shortlistCountBadge = document.getElementById('shortlistCountBadge');
+      const toastContainer = document.getElementById('toastContainer');
+
+      // Populate Age Selects (21-40 and 22-50)
+      const finderAgeMin = document.getElementById('finderAgeMin');
+      const finderAgeMax = document.getElementById('finderAgeMax');
+      for (let a = 21; a <= 40; a++) {
+        const opt = document.createElement('option');
+        opt.value = a;
+        opt.textContent = a;
+        if (a === 21) opt.selected = true;
+        finderAgeMin.appendChild(opt);
+      }
+      for (let a = 22; a <= 50; a++) {
+        const opt = document.createElement('option');
+        opt.value = a;
+        opt.textContent = a;
+        if (a === 50) opt.selected = true;
+        finderAgeMax.appendChild(opt);
+      }
+
+      // ---------- 4. TOAST NOTIFICATIONS ----------
+      function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        const colors = type === 'error'
+          ? 'bg-rose-900 text-white border-rose-700'
+          : type === 'info'
+          ? 'bg-ink text-white border-gray-700'
+          : 'bg-verified text-white border-emerald-400/40';
+        toast.className = `toast-enter pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl border text-sm font-medium max-w-xs ${colors}`;
+        toast.innerHTML = `<span>${type === 'error' ? '!' : '✓'}</span><span>${message}</span>`;
+        toastContainer.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 3000);
+      }
+
+      // ---------- 5. MODAL HELPERS ----------
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+
+      ['authModal', 'profileModal', 'shortlistModal', 'planModal'].forEach(id => {
+        const modal = document.getElementById(id);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal(id);
+        });
+      });
+
+      // ---------- 6. RENDER HEADER AUTH & SHORTLIST BADGE ----------
+      function updateHeaderUI() {
+        shortlistCountBadge.textContent = state.shortlist.length;
+        const authBtns = document.getElementById('authHeaderButtons');
+        const userChip = document.getElementById('loggedInUserChip');
+        const mobileAuth = document.getElementById('mobileAuthActions');
+        const mobileUser = document.getElementById('mobileUserActions');
+
+        if (state.currentUser) {
+          authBtns.classList.add('hidden');
+          userChip.classList.remove('hidden');
+          userChip.classList.add('flex');
+          document.getElementById('userChipName').textContent = state.currentUser.name;
+          document.getElementById('userChipAvatar').textContent = (state.currentUser.name[0] || 'U').toUpperCase();
+
+          mobileAuth.classList.add('hidden');
+          mobileUser.classList.remove('hidden');
+          mobileUser.classList.add('flex');
+          document.getElementById('mobileUserName').textContent = `Welcome, ${state.currentUser.name}`;
+        } else {
+          authBtns.classList.remove('hidden');
+          userChip.classList.add('hidden');
+          userChip.classList.remove('flex');
+
+          mobileAuth.classList.remove('hidden');
+          mobileUser.classList.add('hidden');
+          mobileUser.classList.remove('flex');
+        }
+      }
+
+      // ---------- 7. FILTER & RENDER PROFILES ----------
+      function getFilteredProfiles() {
+        const f = state.filters;
+        let list = getAllProfiles().filter(p => {
+          if (f.gender !== 'Any' && p.gender !== f.gender) return false;
+          if (p.age < f.ageMin || p.age > f.ageMax) return false;
+          if (f.heightRange !== 'Any') {
+            const [minH, maxH] = f.heightRange.split('-').map(Number);
+            if (p.heightValue < minH || p.heightValue > maxH) return false;
+          }
+          if (f.tongue !== 'Any' && p.tongue !== f.tongue) return false;
+          if (f.city !== 'Any' && p.city !== f.city) return false;
+          if (f.keyword.trim() !== '') {
+            const q = f.keyword.toLowerCase();
+            const hay = `${p.name} ${p.city} ${p.profession} ${p.tongue} ${p.education}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (f.sort === 'age-asc') list.sort((a, b) => a.age - b.age);
+        else if (f.sort === 'age-desc') list.sort((a, b) => b.age - a.age);
+        else if (f.sort === 'height-asc') list.sort((a, b) => a.heightValue - b.heightValue);
+        else if (f.sort === 'height-desc') list.sort((a, b) => b.heightValue - a.heightValue);
+
+        return list;
+      }
+
+      function renderProfiles() {
+        const list = getFilteredProfiles();
+        resultsSummary.textContent = `Showing ${list.length} of ${getAllProfiles().length} verified profiles`;
+
+        if (list.length === 0) {
+          profilesGrid.innerHTML = '';
+          emptyProfilesState.classList.remove('hidden');
+          return;
+        }
+        emptyProfilesState.classList.add('hidden');
+
+        profilesGrid.innerHTML = list.map(p => {
+          const isShortlisted = state.shortlist.includes(p.id);
+          const isInterestSent = state.sentInterests.includes(p.id);
+
+          return `
+            <article class="bg-white rounded-2xl border border-rose-100 shadow-card overflow-hidden flex flex-col hover:shadow-float transition-shadow duration-300">
+              <!-- Card Top: Dignified Gradient Monogram Header -->
+              <div class="relative p-5 pb-4 bg-gradient-to-br from-rose-50/70 to-white border-b border-rose-100/70 flex items-center gap-4">
+                <div class="relative shrink-0">
+                  <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${p.gradient} text-white flex items-center justify-center shadow-md font-serif font-bold text-2xl tracking-wide">
+                    ${p.initials}
+                  </div>
+                  <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-verified border-2 border-white flex items-center justify-center" title="Verified Profile">
+                    <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                  </span>
+                </div>
+
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-serif font-bold text-xl text-ink truncate">${p.name}</h3>
+                    <button type="button" data-action="shortlist" data-id="${p.id}"
+                      class="p-1.5 rounded-full hover:bg-rose-100/80 transition-colors shrink-0 ${isShortlisted ? 'text-brand' : 'text-ink/35 hover:text-brand'}"
+                      aria-label="${isShortlisted ? 'Remove from shortlist' : 'Add to shortlist'}">
+                      <svg class="w-5 h-5 ${isShortlisted ? 'fill-current' : 'fill-none stroke-current stroke-2'}" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <p class="text-sm font-medium text-ink/70">${p.age} yrs • ${p.height} • ${p.gender}</p>
+                  <div class="mt-1.5 flex flex-wrap gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-verified text-[11px] font-semibold border border-emerald-100">Verified</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[11px] font-semibold border border-amber-100">${p.tongue}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="space-y-1.5 text-sm text-ink/80 mb-3">
+                    <p class="flex items-center gap-2">
+                      <span class="text-brand font-semibold text-xs">●</span>
+                      <span class="font-medium">${p.profession}</span>
+                    </p>
+                    <p class="flex items-center gap-2 text-ink/65 text-xs">
+                      <span>📍</span>
+                      <span>${p.city} • ${p.education}</span>
+                    </p>
+                  </div>
+                  <p class="text-xs text-ink/65 line-clamp-2 leading-relaxed">${p.bio}</p>
+                </div>
+
+                <!-- Card Actions -->
+                <div class="mt-5 pt-4 border-t border-rose-100 flex items-center gap-2.5">
+                  <button type="button" data-action="view" data-id="${p.id}"
+                    class="flex-1 py-2.5 rounded-xl border border-rose-200 text-ink text-xs sm:text-sm font-semibold hover:bg-rose-50 hover:text-brand transition-colors">
+                    View Profile
+                  </button>
+                  <button type="button" data-action="interest" data-id="${p.id}"
+                    class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+                      isInterestSent
+                        ? 'bg-emerald-50 text-verified border border-emerald-200'
+                        : 'bg-gradient-to-r from-brand to-brand-dark text-white shadow-sm hover:brightness-105'
+                    }">
+                    ${isInterestSent ? 'Interest Sent ✓' : 'Send Interest'}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // ---------- 8. PROFILE ACTIONS (SHORTLIST / INTEREST / VIEW) ----------
+      function toggleShortlist(id) {
+        const profile = getAllProfiles().find(p => p.id === id);
+        if (!profile) return;
+        const idx = state.shortlist.indexOf(id);
+        if (idx === -1) {
+          state.shortlist.push(id);
+          showToast(`${profile.name} added to your shortlist`);
+        } else {
+          state.shortlist.splice(idx, 1);
+          showToast(`${profile.name} removed from shortlist`, 'info');
+        }
+        saveJSON(STORAGE_KEYS.shortlist, state.shortlist);
+        updateHeaderUI();
+        renderProfiles();
+        renderConnectionsDrawer();
+      }
+
+      function toggleInterest(id) {
+        const profile = getAllProfiles().find(p => p.id === id);
+        if (!profile) return;
+        const idx = state.sentInterests.indexOf(id);
+        if (idx === -1) {
+          state.sentInterests.push(id);
+          showToast(`Interest sent respectfully to ${profile.name}!`);
+        } else {
+          state.sentInterests.splice(idx, 1);
+          showToast(`Interest withdrawn for ${profile.name}`, 'info');
+        }
+        saveJSON(STORAGE_KEYS.interests, state.sentInterests);
+        renderProfiles();
+        renderConnectionsDrawer();
+      }
+
+      function openProfileModal(id) {
+        const p = getAllProfiles().find(x => x.id === id);
+        if (!p) return;
+        const isShortlisted = state.shortlist.includes(p.id);
+        const isInterestSent = state.sentInterests.includes(p.id);
+
+        document.getElementById('profileModalContent').innerHTML = `
+          <div class="bg-gradient-to-br ${p.gradient} text-white p-6 sm:p-8 relative">
+            <button data-close-profile type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center" aria-label="Close modal">✕</button>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+              <div class="w-20 h-20 rounded-2xl bg-white/20 border-2 border-white/50 flex items-center justify-center font-serif font-bold text-3xl shadow-lg">
+                ${p.initials}
+              </div>
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold mb-2">
+                  <span>✓ Verified Member</span>
+                </div>
+                <h3 class="font-serif font-bold text-3xl">${p.name}</h3>
+                <p class="text-white/90 text-sm mt-0.5">${p.age} yrs • ${p.height} • ${p.city} • ${p.tongue}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-6">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-brand mb-2">About ${p.name.split(' ')[0]}</h4>
+              <p class="text-sm text-ink/80 leading-relaxed">${p.bio}</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-brand-soft p-4 rounded-2xl border border-rose-100 text-sm">
+              <div><span class="block text-xs text-ink/55">Profession</span><strong class="text-ink">${p.profession}</strong></div>
+              <div><span class="block text-xs text-ink/55">Education</span><strong class="text-ink">${p.education}</strong></div>
+              <div><span class="block text-xs text-ink/55">Height</span><strong class="text-ink">${p.height}</strong></div>
+              <div><span class="block text-xs text-ink/55">Family Values</span><strong class="text-ink">${p.familyValues}</strong></div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-gold mb-1.5">Family Background</h4>
+                <p class="text-sm text-ink/75 leading-relaxed">${p.family}</p>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-gold mb-1.5">Partner Preferences</h4>
+                <p class="text-sm text-ink/75 leading-relaxed">${p.preferences}</p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-rose-100 flex flex-col sm:flex-row gap-3">
+              <button type="button" id="modalInterestBtn" class="flex-1 py-3 rounded-full font-semibold text-sm transition-all ${
+                isInterestSent ? 'bg-emerald-50 text-verified border border-emerald-200' : 'bg-gradient-to-r from-brand to-brand-dark text-white shadow-md hover:brightness-105'
+              }">
+                ${isInterestSent ? 'Interest Sent ✓' : 'Send Interest'}
+              </button>
+              <button type="button" id="modalShortlistBtn" class="flex-1 py-3 rounded-full border border-rose-200 text-sm font-semibold transition-colors ${
+                isShortlisted ? 'bg-rose-50 text-brand border-brand/40' : 'text-ink hover:bg-rose-50'
+              }">
+                ${isShortlisted ? '♥ Shortlisted' : '♡ Add to Shortlist'}
+              </button>
+            </div>
+          </div>
+        `;
+
+        openModal('profileModal');
+        document.querySelector('[data-close-profile]').addEventListener('click', () => closeModal('profileModal'));
+        document.getElementById('modalInterestBtn').addEventListener('click', () => {
+          toggleInterest(p.id);
+          openProfileModal(p.id);
+        });
+        document.getElementById('modalShortlistBtn').addEventListener('click', () => {
+          toggleShortlist(p.id);
+          openProfileModal(p.id);
+        });
+      }
+
+      // Delegate Grid Clicks
+      profilesGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const { action, id } = btn.dataset;
+        if (action === 'shortlist') toggleShortlist(id);
+        else if (action === 'interest') toggleInterest(id);
+        else if (action === 'view') openProfileModal(id);
+      });
+
+      // ---------- 9. SHORTLIST & INTERESTS DRAWER ----------
+      function renderConnectionsDrawer() {
+        document.getElementById('tabShortlistCount').textContent = state.shortlist.length;
+        document.getElementById('tabInterestsCount').textContent = state.sentInterests.length;
+
+        const body = document.getElementById('shortlistModalBody');
+        const ids = state.activeDrawerTab === 'shortlist' ? state.shortlist : state.sentInterests;
+        const all = getAllProfiles();
+        const items = ids.map(id => all.find(p => p.id === id)).filter(Boolean);
+
+        if (items.length === 0) {
+          body.innerHTML = `
+            <div class="text-center py-10 text-ink/60 text-sm">
+              <p class="font-medium text-ink">No profiles here yet</p>
+              <p class="mt-1">${state.activeDrawerTab === 'shortlist' ? 'Tap the heart icon on any profile to shortlist them.' : 'Tap "Send Interest" on any profile to connect.'}</p>
+            </div>
+          `;
+          return;
+        }
+
+        body.innerHTML = items.map(p => `
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-rose-100 bg-brand-soft/60">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${p.gradient} text-white font-serif font-bold flex items-center justify-center shrink-0">${p.initials}</div>
+              <div class="min-w-0">
+                <p class="font-serif font-bold text-base text-ink truncate">${p.name}</p>
+                <p class="text-xs text-ink/65 truncate">${p.age} yrs • ${p.height} • ${p.city}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-drawer-view="${p.id}" class="px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-xs font-semibold text-ink hover:text-brand">View</button>
+              <button type="button" data-drawer-remove="${p.id}" class="px-3 py-1.5 rounded-lg bg-rose-100/80 text-xs font-semibold text-brand hover:bg-rose-200">Remove</button>
+            </div>
+          </div>
+        `).join('');
+
+        body.querySelectorAll('[data-drawer-view]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            closeModal('shortlistModal');
+            openProfileModal(btn.dataset.drawerView);
+          });
+        });
+        body.querySelectorAll('[data-drawer-remove]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.activeDrawerTab === 'shortlist') toggleShortlist(btn.dataset.drawerRemove);
+            else toggleInterest(btn.dataset.drawerRemove);
+          });
+        });
+      }
+
+      document.getElementById('openShortlistBtn').addEventListener('click', () => {
+        renderConnectionsDrawer();
+        openModal('shortlistModal');
+      });
+
+      const drawerTabShortlist = document.getElementById('drawerTabShortlist');
+      const drawerTabInterests = document.getElementById('drawerTabInterests');
+      drawerTabShortlist.addEventListener('click', () => {
+        state.activeDrawerTab = 'shortlist';
+        drawerTabShortlist.className = 'px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-brand shadow-sm';
+        drawerTabInterests.className = 'px-4 py-1.5 rounded-full text-sm font-semibold text-ink/70';
+        renderConnectionsDrawer();
+      });
+      drawerTabInterests.addEventListener('click', () => {
+        state.activeDrawerTab = 'interests';
+        drawerTabInterests.className = 'px-4 py-1.5 rounded-full text-sm font-semibold bg-white text-brand shadow-sm';
+        drawerTabShortlist.className = 'px-4 py-1.5 rounded-full text-sm font-semibold text-ink/70';
+        renderConnectionsDrawer();
+      });
+
+      // ---------- 10. SEARCH, TABS, SORT & RESET ----------
+      function syncGenderTabs() {
+        document.querySelectorAll('.gender-tab').forEach(tab => {
+          if (tab.dataset.genderTab === state.filters.gender) {
+            tab.classList.add('filter-tab-active');
+            tab.classList.remove('text-ink/75');
+          } else {
+            tab.classList.remove('filter-tab-active');
+            tab.classList.add('text-ink/75');
+          }
+        });
+      }
+
+      function resetAllFilters() {
+        state.filters = {
+          gender: 'Any', ageMin: 21, ageMax: 50,
+          heightRange: 'Any', tongue: 'Any', city: 'Any',
+          keyword: '', sort: 'featured'
+        };
+        document.getElementById('finderGender').value = 'Any';
+        finderAgeMin.value = '21';
+        finderAgeMax.value = '50';
+        document.getElementById('finderHeight').value = 'Any';
+        document.getElementById('finderTongue').value = 'Any';
+        document.getElementById('finderCity').value = 'Any';
+        document.getElementById('keywordSearch').value = '';
+        document.getElementById('sortProfiles').value = 'featured';
+        syncGenderTabs();
+        renderProfiles();
+        showToast('All filters reset', 'info');
+      }
+
+      document.getElementById('heroSearchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const minA = parseInt(finderAgeMin.value, 10);
+        const maxA = parseInt(finderAgeMax.value, 10);
+        state.filters.gender = document.getElementById('finderGender').value;
+        state.filters.ageMin = Math.min(minA, maxA);
+        state.filters.ageMax = Math.max(minA, maxA);
+        state.filters.heightRange = document.getElementById('finderHeight').value;
+        state.filters.tongue = document.getElementById('finderTongue').value;
+        state.filters.city = document.getElementById('finderCity').value;
+        syncGenderTabs();
+        renderProfiles();
+        document.getElementById('matches').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.querySelectorAll('.gender-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.filters.gender = tab.dataset.genderTab;
+          document.getElementById('finderGender').value = state.filters.gender;
+          syncGenderTabs();
+          renderProfiles();
+        });
+      });
+
+      document.getElementById('keywordSearch').addEventListener('input', (e) => {
+        state.filters.keyword = e.target.value;
+        renderProfiles();
+      });
+
+      document.getElementById('sortProfiles').addEventListener('change', (e) => {
+        state.filters.sort = e.target.value;
+        renderProfiles();
+      });
+
+      document.getElementById('clearFiltersBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+      // ---------- 11. AUTH MODAL (LOGIN / REGISTER) ----------
+      const tabSignIn = document.getElementById('tabSignIn');
+      const tabRegister = document.getElementById('tabRegister');
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const authModalTitle = document.getElementById('authModalTitle');
+
+      function switchAuthTab(mode) {
+        if (mode === 'login') {
+          authModalTitle.textContent = 'Welcome Back';
+          tabSignIn.className = 'py-2 rounded-full text-sm font-semibold transition-all bg-white text-brand shadow-sm';
+          tabRegister.className = 'py-2 rounded-full text-sm font-semibold transition-all text-ink/70';
+          loginForm.classList.remove('hidden');
+          registerForm.classList.add('hidden');
+        } else {
+          authModalTitle.textContent = 'Create Your Free Profile';
+          tabRegister.className = 'py-2 rounded-full text-sm font-semibold transition-all bg-white text-brand shadow-sm';
+          tabSignIn.className = 'py-2 rounded-full text-sm font-semibold transition-all text-ink/70';
+          registerForm.classList.remove('hidden');
+          loginForm.classList.add('hidden');
+        }
+      }
+
+      tabSignIn.addEventListener('click', () => switchAuthTab('login'));
+      tabRegister.addEventListener('click', () => switchAuthTab('register'));
+
+      document.getElementById('openLoginBtn').addEventListener('click', () => { switchAuthTab('login'); openModal('authModal'); });
+      document.getElementById('openRegisterBtn').addEventListener('click', () => { switchAuthTab('register'); openModal('authModal'); });
+      document.getElementById('mobileLoginBtn').addEventListener('click', () => { switchAuthTab('login'); openModal('authModal'); document.getElementById('mobileMenu').classList.add('hidden'); });
+      document.getElementById('mobileRegisterBtn').addEventListener('click', () => { switchAuthTab('register'); openModal('authModal'); document.getElementById('mobileMenu').classList.add('hidden'); });
+      document.getElementById('ceoJoinBtn').addEventListener('click', () => { switchAuthTab('register'); openModal('authModal'); });
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = document.getElementById('loginEmail').value.trim();
+        const namePart = raw.split('@')[0].replace(/[._-]/g, ' ');
+        const displayName = namePart.replace(/\b\w/g, c => c.toUpperCase()) || 'Member';
+        state.currentUser = { name: displayName, email: raw };
+        saveJSON(STORAGE_KEYS.user, state.currentUser);
+        updateHeaderUI();
+        closeModal('authModal');
+        showToast(`Welcome back, ${displayName}!`);
+      });
+
+      registerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('regName').value.trim();
+        const gender = document.getElementById('regGender').value;
+        const age = parseInt(document.getElementById('regAge').value, 10) || 27;
+        const heightStr = document.getElementById('regHeight').value;
+        const city = document.getElementById('regCity').value;
+        const tongue = document.getElementById('regTongue').value;
+        const profession = document.getElementById('regProfession').value.trim();
+        const listPublic = document.getElementById('regListPublic').checked;
+
+        const parts = heightStr.replace(/"/g, '').split("'");
+        const heightVal = Number(parts[0]) + (Number(parts[1] || 0) / 12);
+        const initials = name.split(/\s+/).map(s => s[0]).join('').slice(0, 2).toUpperCase() || 'NM';
+
+        state.currentUser = { name, city, profession };
+        saveJSON(STORAGE_KEYS.user, state.currentUser);
+
+        if (listPublic) {
+          const newProfile = {
+            id: 'bbm-user-' + Date.now(),
+            name,
+            gender,
+            age,
+            height: heightStr,
+            heightValue: Number(heightVal.toFixed(2)),
+            city,
+            tongue,
+            profession,
+            education: 'Verified Graduate',
+            familyValues: 'Warm & Respectful',
+            gradient: 'from-brand to-gold',
+            initials,
+            bio: `Newly joined member from ${city}. Excited to meet a kind, respectful life partner through Bauni Bauna Milap.`,
+            family: `Caring family settled in ${city}.`,
+            preferences: 'Seeking a genuine, supportive companion who values mutual respect.'
+          };
+          state.customProfiles.unshift(newProfile);
+          saveJSON(STORAGE_KEYS.customProfiles, state.customProfiles);
+        }
+
+        updateHeaderUI();
+        renderProfiles();
+        closeModal('authModal');
+        showToast(`Profile created! Welcome to Bauni Bauna Milap, ${name}.`);
+      });
+
+      function handleLogout() {
+        state.currentUser = null;
+        localStorage.removeItem(STORAGE_KEYS.user);
+        updateHeaderUI();
+        showToast('You have been logged out safely.', 'info');
+      }
+      document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+      document.getElementById('mobileLogoutBtn').addEventListener('click', handleLogout);
+
+      // ---------- 12. MEMBERSHIP PLAN MODAL ----------
+      document.querySelectorAll('.select-plan-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const plan = btn.dataset.plan;
+          const price = btn.dataset.price;
+          document.getElementById('planModalTitle').textContent = `${plan} Plan`;
+          document.getElementById('planModalName').textContent = plan;
+          document.getElementById('planModalPrice').textContent = price;
+          openModal('planModal');
+        });
+      });
+
+      document.getElementById('planConfirmForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        closeModal('planModal');
+        e.target.reset();
+        showToast('Thank you! Our team will reach out shortly with dignity & privacy.');
+      });
+
+      // ---------- 13. MOBILE MENU TOGGLE ----------
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // ---------- 14. INITIALIZE ----------
+      updateHeaderUI();
+      renderProfiles();
+    })();
+  </script>
+</body>
+</html>
